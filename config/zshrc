@@ -20,11 +20,16 @@ zstyle ':vcs_info:git:*' actionformats ' %F{magenta} %b%f %F{red}(%a)%f'
 add-zsh-hook precmd vcs_info
 setopt prompt_subst
 
+# --- Cursor: ruhiger gruener Block wie in PuTTY ----------------------------
+# vor jedem Prompt neu setzen, weil vim & Co. Form und Farbe veraendern
+#   \e[2 q      -> Block, ruhig
+#   \e[?12l     -> Blinken aus (manche Terminals brauchen das separat)
+#   \e]12;...\a -> Cursorfarbe
+_dev_cursor() { printf '\e[2 q\e[?12l\e]12;#00FF00\a' }
+add-zsh-hook precmd _dev_cursor
+
 # --- Aliases ----------------------------------------------------------------
 alias ..='cd ..'
-
-# nervige Distro-Defaults (rm -i, mv -i) entfernen, falls von der
-# Nutzerconfig oben hereingekommen
 unalias rm mv 2>/dev/null || true
 
 # --- Prompt: zweizeilig, Pfeil rot bei Fehler-Exit-Code --------------------
