@@ -43,7 +43,7 @@ bindkey '^[[1~' beginning-of-line
 bindkey '^[[4~' end-of-line
 
 # --- Prompt: zweizeilig, Pfeil rot bei Fehler-Exit-Code --------------------
-PROMPT='%F{cyan}❄ dev%f %F{blue}%~%f${vcs_info_msg_0_}'
+PROMPT='%F{cyan}❄ devenv%f %F{blue}%~%f${vcs_info_msg_0_}'
 PROMPT+=$'\n'
 PROMPT+='%(?.%F{green}❯%f.%F{red}❯%f) '
 
