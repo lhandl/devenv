@@ -6,6 +6,7 @@ let
   dotfiles = pkgs.linkFarm "dev-shell-dotfiles" {
     ".zshrc" = ./config/zshrc;
     ".vimrc" = ./config/vimrc;
+    "starship.toml" = ./config/starship.toml;
   };
 in
 pkgs.mkShell {
@@ -16,6 +17,7 @@ pkgs.mkShell {
     vim
     jq
     yq-go
+    starship
   ];
 
   shellHook = ''

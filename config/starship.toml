@@ -1,0 +1,38 @@
+# Prompt der Dev-Shell: zweizeilig, ❄-Marker, user@host, Pfad, Git-Info,
+# Pfeil rot bei Fehler-Exit-Code — gleiche Optik wie der fruehere Hand-Prompt.
+
+format = """
+$nix_shell$username$hostname$directory$git_branch$git_status
+$character"""
+
+# keine Leerzeile zwischen den Prompts (wie bisher)
+add_newline = false
+
+# der ❄-Marker kommt vom nix_shell-Modul und erscheint damit
+# nur, wenn die Shell wirklich aus dem Flake geladen wurde
+[nix_shell]
+format = "[❄ devenv](cyan) "
+
+[username]
+show_always = true
+format = "[$user](yellow)"
+
+[hostname]
+ssh_only = false
+format = "[@$hostname](yellow) "
+
+[directory]
+truncation_length = 3
+truncate_to_repo = false
+format = "[$path](blue)[$read_only](red) "
+
+[git_branch]
+symbol = " "
+format = "[$symbol$branch](magenta) "
+
+[git_status]
+format = "([$all_status$ahead_behind](red) )"
+
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
