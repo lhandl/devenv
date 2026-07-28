@@ -18,6 +18,10 @@ pkgs.mkShell {
     jq
     yq-go
     starship
+    awscli2
+    azure-cli
+    google-cloud-sdk
+    gh
   ];
 
   shellHook = ''
