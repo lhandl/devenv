@@ -1,2 +1,7 @@
 # Starship laeuft mit seinem Standard-Design; hier landen nur noch
 # gezielte Abweichungen davon (https://starship.rs/config/).
+
+# immer den vollstaendigen Pfad zeigen (Home weiterhin als ~)
+[directory]
+truncation_length = 100
+truncate_to_repo = false
