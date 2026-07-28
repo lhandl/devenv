@@ -22,6 +22,9 @@ pkgs.mkShell {
     azure-cli
     google-cloud-sdk
     gh
+    ansible
+    gawk
+    tree
   ];
 
   shellHook = ''
