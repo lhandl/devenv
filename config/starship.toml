@@ -9,3 +9,12 @@ truncate_to_repo = false
 # kurzer Marker statt "impure (nix-shell-env)" — wir sind immer impure
 [nix_shell]
 format = "via [❄ devenv](bold blue) "
+
+# user@host immer zeigen, nicht nur bei SSH/root
+[username]
+show_always = true
+format = "[$user]($style)@"
+
+[hostname]
+ssh_only = false
+format = "[$hostname]($style) in "
